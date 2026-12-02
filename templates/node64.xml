@@ -4,18 +4,22 @@
   <Repository>ghcr.io/ipv64net/node64:latest</Repository>
   <Registry>https://github.com/ipv64net/node64/pkgs/container/node64</Registry>
   <Network>br0</Network>
-  <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/XIBIX1980/Node64/issues</Support>
   <Project>https://node64.de</Project>
-  <ReadMe>https://github.com/XIBIX1980/Node64#readme</ReadMe>
+  <ReadMe>https://raw.githubusercontent.com/XIBIX1980/Node64/main/README.md</ReadMe>
   <License>Apache-2.0</License>
-  <Overview>Node64 is the homelab container by ipv64.net: health checks and status pages, Monitor64 (servers, NAS, network), PROXY64 reverse proxy with Let's Encrypt, CDN64 tunnel, DNS64 filter (DoH/DoT/DoQ), IPAM64, DynDNS64 and Honeypot64 in a single container. No ipv64.net account required.[br][br]
-Network: the template uses br0 with its own LAN address, so ports 53, 80 and 443 do not collide with the Unraid WebGUI. Enter a free address in "Fixed IP address". Bridge also works, see the README.[br]
-First start: open https://[container IP]:8080, accept the self-signed certificate and create the admin account. There is no default password.[br]
-Backup: always include secret.key from the appdata folder, otherwise stored secrets cannot be decrypted.[br][br]
-[b]Deutsch:[/b] Homelab-Container von ipv64.net mit Healthchecks, Monitoring, Reverse-Proxy, DNS-Filter, DynDNS, IPAM und Honeypot. Standard ist br0 mit eigener LAN-IP: bitte bei "Fixed IP address" eine freie Adresse eintragen. Danach https://[Container-IP]:8080 öffnen und das Admin-Konto anlegen. secret.key im appdata-Ordner unbedingt mitsichern.[br][br]
+  <Overview>Node64 is the homelab container by ipv64.net: health checks and status pages, Monitor64 (servers, NAS, network), PROXY64 reverse proxy with Let's Encrypt, CDN64 tunnel, DNS64 filter (DoH/DoT/DoQ), IPAM64, DynDNS64 and Honeypot64 in a single container. No ipv64.net account required.
+
+Network: the template uses br0 with its own LAN address, so ports 53, 80 and 443 do not collide with the Unraid WebGUI. Enter a free address in "Fixed IP address". Bridge also works, see the README.
+
+First start: open the WebUI on port 8080 via https, accept the self-signed certificate and create the admin account. There is no default password.
+
+Backup: always include secret.key from the appdata folder, otherwise stored secrets cannot be decrypted.
+
+Deutsch: Homelab-Container von ipv64.net mit Healthchecks, Monitoring, Reverse-Proxy, DNS-Filter, DynDNS, IPAM und Honeypot. Standard ist br0 mit eigener LAN-IP: bitte bei "Fixed IP address" eine freie Adresse eintragen. Danach die WebUI per https auf Port 8080 öffnen und das Admin-Konto anlegen. secret.key im appdata-Ordner unbedingt mitsichern.
+
 This is a community template, not an official one by ipv64.net.</Overview>
   <Category>Network:Management Network:DNS Network:Proxy Security: Tools:Utilities</Category>
   <ExtraSearchTerms>ipv64 dns64 proxy64 cdn64 monitor64 dyndns honeypot healthcheck uptime reverse proxy adblock</ExtraSearchTerms>
@@ -23,12 +27,9 @@ This is a community template, not an official one by ipv64.net.</Overview>
   <TemplateURL>https://raw.githubusercontent.com/XIBIX1980/Node64/main/templates/node64.xml</TemplateURL>
   <Icon>https://node64.de/img/favicon-512.png</Icon>
   <ExtraParams>--user 0:0 --read-only --tmpfs /tmp --sysctl net.ipv4.ping_group_range="0 65535" --restart unless-stopped</ExtraParams>
-  <PostArgs/>
-  <CPUset/>
-  <DateInstalled/>
-  <DonateText/>
-  <DonateLink/>
   <Requires>Custom network br0 (ipvlan or macvlan) and a free, fixed LAN address for the container. Servers without br0: choose the matching network (e.g. bond0 or eth0) or bridge.</Requires>
+  <Changes>Initial release</Changes>
+  <Date>2026-12-02</Date>
   <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/node64" Mode="rw" Description="Database, secret.key, certificates and backups. The only writable directory - always back it up. / Einziges beschreibbares Verzeichnis, unbedingt sichern." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/node64</Config>
   <Config Name="WebUI Port" Target="8080" Default="8080" Mode="tcp" Description="Web interface and API, HTTP and HTTPS on the same port. Only relevant for bridge; with br0 leave it at 8080. / Nur bei Bridge relevant, bei br0 auf 8080 lassen." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
   <Config Name="NODE64_UID" Target="NODE64_UID" Default="99" Mode="" Description="User that owns /data and runs Node64 (Unraid: 99 = nobody). Do not use 0, Node64 would keep running as root. / Nicht 0 verwenden." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
