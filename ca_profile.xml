@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CommunityApplications>
+  <Profile>Community template for Node64, the homelab container by ipv64.net (health checks, monitoring, reverse proxy, DNS filter, DynDNS, honeypot). Not affiliated with ipv64.net. Please report template problems as GitHub issues. / Community-Template für Node64. Probleme mit dem Template bitte als GitHub-Issue melden.</Profile>
+  <Icon>https://avatars.githubusercontent.com/u/183755293</Icon>
+  <WebPage>https://github.com/XIBIX1980/Node64</WebPage>
+</CommunityApplications>
