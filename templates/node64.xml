@@ -25,7 +25,7 @@ This is a community template, not an official one by ipv64.net.</Overview>
   <ExtraSearchTerms>ipv64 dns64 proxy64 cdn64 monitor64 dyndns honeypot healthcheck uptime reverse proxy adblock</ExtraSearchTerms>
   <WebUI>https://[IP]:[PORT:8080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/XIBIX1980/Node64/main/templates/node64.xml</TemplateURL>
-  <Icon>https://node64.de/img/favicon-512.png</Icon>
+  <Icon>https://raw.githubusercontent.com/XIBIX1980/Node64/main/images/node64-icon.png</Icon>
   <ExtraParams>--user 0:0 --read-only --tmpfs /tmp --sysctl net.ipv4.ping_group_range="0 65535" --restart unless-stopped</ExtraParams>
   <Requires>Custom network br0 (ipvlan or macvlan) and a free, fixed LAN address for the container. Servers without br0: choose the matching network (e.g. bond0 or eth0) or bridge.</Requires>
   <Changes>Initial release</Changes>
